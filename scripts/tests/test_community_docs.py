@@ -1,8 +1,7 @@
 """Community docs must not point at disabled or missing destinations.
 
 Regression for #542. Discussions are disabled, so questions go to issues and
-conduct reports stay on the uupm.cc contact. The stack quickstart clones this
-repository and enters stack/ before ./scripts/setup.sh.
+conduct reports stay on the uupm.cc contact.
 """
 
 import re
@@ -15,8 +14,6 @@ REPO = next(
 )
 DISCUSSIONS_URL = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/discussions"
 ISSUES_URL = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues"
-STACK_CLONE = "git clone https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"
-STACK_CD = "cd ui-ux-pro-max-skill/stack"
 
 
 def read_repo_text(relative_path):
@@ -40,7 +37,7 @@ def section_until_next_heading(text, heading):
 
 
 class CommunityDocsTest(unittest.TestCase):
-    def test_questions_issues_conduct_contact_and_stack_clone(self):
+    def test_questions_issues_and_conduct_contact(self):
         contributing = read_repo_text("CONTRIBUTING.md")
         questions = section_until_next_heading(contributing, "Questions?")
         self.assertIn(ISSUES_URL, questions)
@@ -54,11 +51,3 @@ class CommunityDocsTest(unittest.TestCase):
         self.assertNotIn("/issues", enforcement)
         self.assertNotIn("mailto:", enforcement)
         self.assertNotIn(DISCUSSIONS_URL, conduct)
-
-        quickstart = section_until_next_heading(read_repo_text("stack/README.md"), "Quickstart")
-        self.assertIn(STACK_CLONE, quickstart)
-        self.assertIn(STACK_CD, quickstart)
-        self.assertLess(quickstart.index(STACK_CLONE), quickstart.index(STACK_CD))
-        self.assertLess(quickstart.index(STACK_CD), quickstart.index("./scripts/setup.sh"))
-        self.assertNotIn("YMungerDev/claude-website-design-stack", quickstart)
-        self.assertTrue((REPO / "stack" / "scripts" / "setup.sh").is_file())

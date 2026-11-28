@@ -1,5 +1,7 @@
 # CIP Design Reference
 
+> **Removed in this fork:** `scripts/cip/generate.py` and every command below that calls it sent prompts and images to external AI services. It has been deleted, so those commands no longer work. Only the offline search and guidance remain.
+
 Corporate Identity Program design with 50+ deliverables, 20 styles, 20 industries. Generate mockups with Gemini Nano Banana (Flash/Pro).
 
 ## Scripts

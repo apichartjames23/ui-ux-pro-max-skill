@@ -1,5 +1,7 @@
 # Logo Design Reference
 
+> **Removed in this fork:** `scripts/logo/generate.py` and every command below that calls it sent prompts and images to external AI services. It has been deleted, so those commands no longer work. Only the offline search and guidance remain.
+
 AI-powered logo design with 55+ styles, 30 color palettes, 25 industry guides. Gemini Nano Banana is the default provider; Atlas Cloud, MuAPI, and UberLLM are also available as explicit opt-in providers.
 
 ## Scripts
