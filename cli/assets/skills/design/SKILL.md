@@ -1,6 +1,6 @@
 ---
 name: design
-description: "Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, MuAPI, or UberLLM AI), corporate identity program (50 deliverables, CIP mockups), HTML presentations (Chart.js), banner design (22 styles, social/ads/web/print), icon design (15 styles, SVG, Gemini 3.1 Pro), social photos (HTML→screenshot, multi-platform). Actions: design logo, create CIP, generate mockups, build slides, design banner, generate icon, create social photos, social media images, brand identity, design system. Platforms: Facebook, Twitter, LinkedIn, YouTube, Instagram, Pinterest, TikTok, Threads, Google Ads."
+description: "Comprehensive design skill: brand identity, design tokens, UI styling, logo design briefs (55 styles), corporate identity program briefs (50 deliverables), HTML presentations (Chart.js), banner design (22 styles, social/ads/web/print), icon design guidance (15 styles, SVG), social photos (HTML→screenshot, multi-platform). Actions: design logo, create CIP, generate mockups, build slides, design banner, generate icon, create social photos, social media images, brand identity, design system. Platforms: Facebook, Twitter, LinkedIn, YouTube, Instagram, Pinterest, TikTok, Threads, Google Ads."
 argument-hint: "[design-type] [context]"
 license: MIT
 metadata:
@@ -43,8 +43,8 @@ Script paths in this skill and its `references/` are relative to the directory t
 
 ## Logo Design (Built-in)
 
-55+ styles, 30 color palettes, 25 industry guides. Gemini Nano Banana, Atlas
-Cloud, MuAPI, and UberLLM image generation.
+55+ styles, 30 color palettes, 25 industry guides. Offline search only: the external
+AI image generators were removed from this fork.
 
 ### Logo: Generate Design Brief
 
@@ -60,26 +60,9 @@ python3 scripts/logo/search.py "tech professional" --domain color
 python3 scripts/logo/search.py "healthcare medical" --domain industry
 ```
 
-### Logo: Generate with AI
-
-**ALWAYS** generate output logo images with white background.
-
-```bash
-python3 scripts/logo/generate.py --brand "TechFlow" --style minimalist --industry tech
-python3 scripts/logo/generate.py --prompt "coffee shop vintage badge" --style vintage
-python3 scripts/logo/generate.py --brand "TechFlow" --provider atlas
-python3 scripts/logo/generate.py --brand "TechFlow" --provider muapi
-python3 scripts/logo/generate.py --brand "TechFlow" --provider muapi --muapi-model nano-banana-pro
-python3 scripts/logo/generate.py --brand "TechFlow" --provider uberllm
-```
-
-**IMPORTANT:** When scripts fail, try to fix them directly.
-
-After generation, **ALWAYS** ask user about HTML preview via `AskUserQuestion`. If yes, use the bundled `ui-ux-pro-max` skill for the gallery.
-
 ## CIP Design (Built-in)
 
-50+ deliverables, 20 styles, 20 industries. Gemini Nano Banana (Flash/Pro).
+50+ deliverables, 20 styles, 20 industries. Offline search only.
 
 ### CIP: Generate Brief
 
@@ -96,31 +79,13 @@ python3 scripts/cip/search.py "hospitality hotel" --domain industry
 python3 scripts/cip/search.py "office reception" --domain mockup
 ```
 
-### CIP: Generate Mockups
-
-```bash
-# With logo (RECOMMENDED)
-python3 scripts/cip/generate.py --brand "TopGroup" --logo /path/to/logo.png --deliverable "business card" --industry "consulting"
-
-# Full CIP set
-python3 scripts/cip/generate.py --brand "TopGroup" --logo /path/to/logo.png --industry "consulting" --set
-
-# Pro model (4K text)
-python3 scripts/cip/generate.py --brand "TopGroup" --logo logo.png --deliverable "business card" --model pro
-
-# Without logo
-python3 scripts/cip/generate.py --brand "TechFlow" --deliverable "business card" --no-logo-prompt
-```
-
-Models: `flash` (default, `gemini-2.5-flash-image`), `pro` (`gemini-3-pro-image`). Override the ids with `GEMINI_FLASH_IMAGE_MODEL` / `GEMINI_PRO_IMAGE_MODEL`.
-
 ### CIP: Render HTML Presentation
 
 ```bash
 python3 scripts/cip/render-html.py --brand "TopGroup" --industry "consulting" --images /path/to/cip-output
 ```
 
-**Tip:** If no logo exists, use Logo Design section above first.
+`--images` is a folder of mockup images you supply yourself.
 
 ## Slides (Built-in)
 
@@ -187,27 +152,8 @@ Load `references/banner-sizes-and-styles.md` for complete sizes and styles refer
 
 ## Icon Design (Built-in)
 
-15 styles, 12 categories. Gemini 3.1 Pro Preview generates SVG text output.
-
-### Icon: Generate Single Icon
-
-```bash
-python3 scripts/icon/generate.py --prompt "settings gear" --style outlined
-python3 scripts/icon/generate.py --prompt "shopping cart" --style filled --color "#6366F1"
-python3 scripts/icon/generate.py --name "dashboard" --category navigation --style duotone
-```
-
-### Icon: Generate Batch Variations
-
-```bash
-python3 scripts/icon/generate.py --prompt "cloud upload" --batch 4 --output-dir ./icons
-```
-
-### Icon: Multi-size Export
-
-```bash
-python3 scripts/icon/generate.py --prompt "user profile" --sizes "16,24,32,48" --output-dir ./icons
-```
+15 styles, 12 categories. The external icon generator was removed from this fork;
+use `references/icon-design.md` to hand-write SVG icons.
 
 ### Icon: Top Styles
 
@@ -220,8 +166,6 @@ python3 scripts/icon/generate.py --prompt "user profile" --sizes "16,24,32,48" -
 | sharp | Tech, fintech, enterprise |
 | flat | Material design, Google-style |
 | gradient | Modern brands, SaaS |
-
-**Model:** `gemini-3.1-pro-preview` — text-only output (SVG is XML text). No image generation API needed.
 
 ## Social Photos (Built-in)
 
@@ -253,8 +197,8 @@ Load `references/social-photos-design.md` for sizes, templates, best practices.
 
 ### Complete Brand Package
 
-1. **Logo** → `scripts/logo/generate.py` → Generate logo variants
-2. **CIP** → `scripts/cip/generate.py --logo ...` → Create deliverable mockups
+1. **Logo** → `scripts/logo/search.py --design-brief` → Logo design brief
+2. **CIP** → `scripts/cip/search.py --cip-brief` → Deliverable brief
 3. **Presentation** → Load `references/slides-create.md` → Build pitch deck
 
 ### New Design System
@@ -290,13 +234,10 @@ Load `references/social-photos-design.md` for sizes, templates, best practices.
 | Script | Purpose |
 |--------|---------|
 | `scripts/logo/search.py` | Search logo styles, colors, industries |
-| `scripts/logo/generate.py` | Generate logos with Gemini AI |
 | `scripts/logo/core.py` | BM25 search engine for logo data |
 | `scripts/cip/search.py` | Search CIP deliverables, styles, industries |
-| `scripts/cip/generate.py` | Generate CIP mockups with Gemini |
 | `scripts/cip/render-html.py` | Render HTML presentation from CIP mockups |
 | `scripts/cip/core.py` | BM25 search engine for CIP data |
-| `scripts/icon/generate.py` | Generate SVG icons with Gemini 3.1 Pro |
 
 ## Prerequisites
 
@@ -309,34 +250,7 @@ python3 --version || python --version
 
 ## Setup
 
-```bash
-export GEMINI_API_KEY="your-key"  # https://aistudio.google.com/apikey
-pip install google-genai pillow
-
-# Optional MuAPI provider (no extra Python package required)
-export MUAPI_API_KEY="your-key"
-
-# Optional UberLLM provider (no extra Python package required)
-export UBERLLM_API_KEY="your-key"  # https://uberllm.dev/signup
-```
-
-MuAPI uses the asynchronous model endpoint and prediction result API. See the
-[MuAPI API reference](https://muapi.ai/docs/api-reference) for authentication
-and the [nano-banana model contract](https://api.muapi.ai/api/v1/models/nano-banana)
-or [nano-banana-pro model contract](https://api.muapi.ai/api/v1/models/nano-banana-pro)
-for the current model-specific schemas. The logo generator supports both documented
-model slugs and sends their shared required `prompt` plus optional `aspect_ratio`
-fields; the Pro model also accepts an optional `resolution` field that this focused
-logo workflow leaves at the provider default.
-
-UberLLM uses the OpenAI-compatible `POST /v1/images/generations` route with
-`response_format: b64_json`, so the image comes back in the answer and nothing
-else is downloaded. The default model is `google/venice-nano-banana-2-lite`;
-`--uberllm-model` takes any image model id from
-`https://api.uberllm.dev/v1/models?type=image` (`GET /v1/models/<id>` shows the
-aspect ratios each model accepts). Live prices: https://uberllm.dev/models.
-
-> **Note for Windows:** Use `python` instead of `pip` where needed (e.g., `python -m pip install ...`).
+No API keys or extra packages are needed. All scripts in this fork run offline.
 
 ## Integration
 

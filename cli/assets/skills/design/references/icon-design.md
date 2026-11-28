@@ -1,5 +1,7 @@
 # Icon Design Reference
 
+> **Removed in this fork:** `scripts/icon/generate.py` and every command below that calls it sent prompts and images to external AI services. It has been deleted, so those commands no longer work. Only the offline search and guidance remain.
+
 AI-powered SVG icon generation using Gemini 3.1 Pro Preview. 15 styles, 12 categories, multi-size export.
 
 ## Scripts
